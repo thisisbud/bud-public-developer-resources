@@ -2352,6 +2352,12 @@
                       "disabled": true
                     },
                     {
+                      "key": "account_category",
+                      "value": null,
+                      "description": "Use this parameter to filter the results returned on the account_category associated with each result. Multiple values are accepted. If this parameter is not provided then results of any account_category will be returned.",
+                      "disabled": true
+                    },
+                    {
                       "key": "usage_type",
                       "value": null,
                       "description": "Use this parameter to filter the results returned on the usage_type associated with each result. Multiple values are accepted. If this parameter is not provided then results of any usage_type will be returned.",
@@ -4403,13 +4409,13 @@
                     {
                       "key": "category",
                       "value": "bills.utilities,general",
-                      "description": "If set, will filter result to include only the l1 categories specified, comma separated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be aggregated in the total for the l1 category. Defaults to include all.",
+                      "description": "If set, will filter result to include only the l1 categories specified, comma seperated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be aggregated in the total for the l1 category. Defaults to include all.",
                       "disabled": true
                     },
                     {
                       "key": "exclude_category",
                       "value": "bills.utilities,general",
-                      "description": "If set, will filter result to exclude the l1 categories specified, comma separated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be excluded from the total for the l1 category.",
+                      "description": "If set, will filter result to exclude the l1 categories specified, comma seperated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be excluded from the total for the l1 category.",
                       "disabled": true
                     },
                     {
@@ -4501,13 +4507,13 @@
                     {
                       "key": "category",
                       "value": "bills.utilities,general",
-                      "description": "If set, will filter result to include only the l1 categories specified, comma separated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be aggregated in the total for the l1 category. Defaults to include all.",
+                      "description": "If set, will filter result to include only the l1 categories specified, comma seperated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be aggregated in the total for the l1 category. Defaults to include all.",
                       "disabled": true
                     },
                     {
                       "key": "exclude_category",
                       "value": "bills.utilities,general",
-                      "description": "If set, will filter result to exclude the l1 categories specified, comma separated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be excluded from the total for the l1 category.",
+                      "description": "If set, will filter result to exclude the l1 categories specified, comma seperated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be excluded from the total for the l1 category.",
                       "disabled": true
                     },
                     {
@@ -4627,11 +4633,6 @@
                     "key": "X-Customer-Id",
                     "value": "{{customer_id}}",
                     "type": "text"
-                  },
-                  {
-                    "key": "X-Customer-Secret",
-                    "value": "{{customer_secret}}",
-                    "type": "text"
                   }
                 ],
                 "body": {
@@ -4641,7 +4642,7 @@
                 "url": {
                   "raw": "{{proxy_url}}aggregations/v2/totals/merchants/trends",
                   "host": [
-                    "{{proxy_url}}aggregations"
+                    "{{proxy_url}}merchants"
                   ],
                   "path": [
                     "v2",
@@ -4671,13 +4672,13 @@
                     {
                       "key": "category",
                       "value": "bills.utilities,general",
-                      "description": "If set, will filter result to include only the l1 categories specified, comma separated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be aggregated in the total for the l1 category. Defaults to include all.",
+                      "description": "If set, will filter result to include only the l1 categories specified, comma seperated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be aggregated in the total for the l1 category. Defaults to include all.",
                       "disabled": true
                     },
                     {
                       "key": "exclude_category",
                       "value": "bills.utilities,general",
-                      "description": "If set, will filter result to exclude the l1 categories specified, comma separated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be excluded from the total for the l1 category.",
+                      "description": "If set, will filter result to exclude the l1 categories specified, comma seperated.  If needed, filtering can be done on an l2 category using the syntax `l1.l2`. Where an l2 category filter is applied, only those l2s will be excluded from the total for the l1 category.",
                       "disabled": true
                     },
                     {
@@ -4840,11 +4841,6 @@
                     "key": "X-Customer-Id",
                     "value": "{{customer_id}}",
                     "type": "text"
-                  },
-                  {
-                    "key": "X-Customer-Secret",
-                    "value": "{{customer_secret}}",
-                    "type": "text"
                   }
                 ],
                 "body": {
@@ -4871,12 +4867,6 @@
                       "key": "to",
                       "value": "2023-01-01T00:00:00Z",
                       "description": "RFC3339 Timestamp indicating the end of the window of transactions to include."
-                    },
-                    {
-                      "key": "account_id",
-                      "value": "",
-                      "description": "The account ID to retrieve data for (repeatable query param for filtering by multiple accounts).",
-                      "disabled": true
                     }
                   ]
                 }
@@ -6883,66 +6873,6 @@
                   "path": [
                     "v1",
                     "spending-budgets",
-                    "url"
-                  ]
-                }
-              },
-              "response": []
-            },
-            {
-              "name": "Generate Action Cards URL",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{auth_token}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "X-Client-Id",
-                    "value": "{{api_credentials_id}}",
-                    "type": "text"
-                  },
-                  {
-                    "key": "X-Customer-Id",
-                    "value": "{{customer_id}}",
-                    "type": "text"
-                  },
-                  {
-                    "key": "X-Customer-Secret",
-                    "value": "{{customer_secret}}",
-                    "type": "text"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"additional_query_params\": {\n    \"base_heading_level\": 1,\n    \"color_mode\": \"light\"\n  }\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{proxy_url}}widget/v1/action-cards/url",
-                  "host": [
-                    "{{proxy_url}}"
-                  ],
-                  "path": [
-                    "widget",
-                    "v1",
-                    "action-cards",
                     "url"
                   ]
                 }
@@ -9400,10 +9330,9 @@
                 "url": {
                   "raw": "{{proxy_url}}drive-api/v1/tags",
                   "host": [
-                    "{{proxy_url}}"
+                    "{{proxy_url}}drive-api"
                   ],
                   "path": [
-                    "drive-api",
                     "v1",
                     "tags"
                   ]
@@ -9435,7 +9364,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n\t\"name\": \"January 2024: High Credit Utilisation Customers\",\n\t\"description\": \"January 2024: Customers with more than 1 credit card & a mortgage\",\n\t\"segment_from\": \"{{segment_id}}\",\n\t\"tags\": [\n\t\t\"January Campaign\"\n\t]\n}"
+                  "raw": "{\n\t\"name\": \"January 2024: High Credit Utilisation Customers\",\n\t\"description\": \"January 2024: Customers with more than 1 credit card & a mortgage\",\n\t\"customers_from\": \"{{segment_id}}\",\n\t\"tags\": [\n\t\t\"January Campaign\"\n\t]\n}"
                 },
                 "url": {
                   "raw": "{{proxy_url}}drive-api/v1/segments/from-existing/fixed-customers",
@@ -9458,7 +9387,7 @@
                   "script": {
                     "exec": [
                       "var jsonData = JSON.parse(responseBody);",
-                      "pm.environment.set(\"other_segment_id\", jsonData.data.id);"
+                      "pm.environment.set(\"segment_id\", jsonData.data.id);"
                     ],
                     "type": "text/javascript"
                   }
@@ -9488,7 +9417,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n\t\"name\": \"January 2024: High Credit Utilisation Customers\",\n\t\"description\": \"January 2024: Customers with more than 1 credit card & a mortgage\",\n\t\"criteria_from\": \"{{criteria_id}}\",\n\t\"fixed_customer_list\": true,\n\t\"tags\": [\n\t\t\"January Campaign\"\n\t]\n}"
+                  "raw": "{\n\t\"name\": \"January 2024: High Credit Utilisation Customers\",\n\t\"description\": \"January 2024: Customers with more than 1 credit card & a mortgage\",\n\t\"criteria_from\": \"b8b612a4-c1b0-4c8c-b105-991ed5870ee2\",\n\t\"fixed_customer_list\": true,\n\t\"tags\": [\n\t\t\"January Campaign\"\n\t]\n}"
                 },
                 "url": {
                   "raw": "{{proxy_url}}drive-api/v1/segments/from-existing/criteria",
@@ -9511,7 +9440,7 @@
                   "script": {
                     "exec": [
                       "var jsonData = JSON.parse(responseBody);",
-                      "pm.environment.set(\"other_segment_id\", jsonData.data.id);"
+                      "pm.environment.set(\"segment_id\", jsonData.data.id);"
                     ],
                     "type": "text/javascript"
                   }
@@ -9563,7 +9492,7 @@
                   "script": {
                     "exec": [
                       "var jsonData = JSON.parse(responseBody);",
-                      "pm.environment.set(\"other_segment_id\", jsonData.data.id);"
+                      "pm.environment.set(\"segment_id\", jsonData.data.id);"
                     ],
                     "type": "text/javascript"
                   }
@@ -9888,7 +9817,7 @@
                     }
                   ]
                 },
-                "description": "Lists your existing segments. Supports optional pagination and search query parameters."
+                "description": "Lists your segments. Not yet deployed as of this writing — confirmed direction per review, but included here ahead of release."
               },
               "response": []
             },
@@ -9936,7 +9865,7 @@
                   "script": {
                     "exec": [
                       "var jsonData = JSON.parse(responseBody);",
-                      "pm.environment.set(\"segment_id\", jsonData.data.id);"
+                      "pm.environment.set(\"segment_id\", jsonData.metadata.resource_id);"
                     ],
                     "type": "text/javascript"
                   }
@@ -10202,7 +10131,7 @@
                   "script": {
                     "exec": [
                       "var jsonData = JSON.parse(responseBody);",
-                      "pm.environment.set(\"criteria_id\", jsonData.data.id);"
+                      "pm.environment.set(\"criteria_id\", jsonData.metadata.resource_id);"
                     ],
                     "type": "text/javascript"
                   }
@@ -10410,7 +10339,7 @@
                     "segment-name"
                   ]
                 },
-                "description": "Suggests a segment name and description from the supplied criteria definition."
+                "description": "Suggests a name and description for a segment, generated from its criteria. Exists to reduce friction in the dashboard UI (pre-fills a name when the user hits create) — genuinely undecided for API clients; if kept, would need stricter rate limiting since it hits Bud's LLM Orchestrator."
               },
               "response": []
             }
@@ -10717,7 +10646,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n\t\"name\": \"This is a new campaign - updated!\",\n\t\"description\": \"Here is the description\",\n\t\"channels\": {\n\t\t\"web\": {\n\t\t\t\"headline\": \"This is your new headline\",\n\t\t\t\"message\": \"Welcome to this campaign\",\n\t\t\t\"primary_button\": {\n\t\t\t\t\"text\": \"Click Here!\",\n\t\t\t\t\"url\": \"https://thisisbud.com\"\n\t\t\t},\n\t\t\t\"image_url\": \"https://thisisbud.com/campaign.png\",\n\t\t\t\"styling\": {\n\t\t\t\t\"type\": \"custom\",\n\t\t\t\t\"accent_color\": \"#cccccc\",\n\t\t\t\t\"text_color\": \"#ffffff\",\n\t\t\t\t\"font\": \"Arial\"\n\t\t\t},\n\t\t\t\"priority_order\": 0\n\t\t}\n\t},\n\t\"schedule\": {\n\t\t\"type\": \"when_published\"\n\t},\n\t\"duration\": {\n\t\t\"intervals\": 90,\n\t\t\"interval_type\": \"DAY\"\n\t}\n}"
+                  "raw": "{\n\t\"name\": \"This is a new campaign - updated!\",\n\t\"description\": \"Here is the description\",\n\t\"audience\": \"{{segment_id}}\",\n\t\"channels\": {\n\t\t\"web\": {\n\t\t\t\"headline\": \"This is your new headline\",\n\t\t\t\"message\": \"Welcome to this campaign\",\n\t\t\t\"primary_button\": {\n\t\t\t\t\"text\": \"Click Here!\",\n\t\t\t\t\"url\": \"https://thisisbud.com\"\n\t\t\t},\n\t\t\t\"image_url\": \"https://thisisbud.com/campaign.png\",\n\t\t\t\"styling\": {\n\t\t\t\t\"type\": \"custom\",\n\t\t\t\t\"accent_color\": \"#cccccc\",\n\t\t\t\t\"text_color\": \"#ffffff\",\n\t\t\t\t\"font\": \"Arial\"\n\t\t\t},\n\t\t\t\"priority_order\": 0\n\t\t}\n\t},\n\t\"schedule\": {\n\t\t\"type\": \"when_published\"\n\t},\n\t\"duration\": {\n\t\t\"intervals\": 90,\n\t\t\"interval_type\": \"DAY\"\n\t}\n}"
                 },
                 "url": {
                   "raw": "{{proxy_url}}drive-api/v1/campaigns/{{campaign_id}}/content",
@@ -10801,7 +10730,7 @@
                   "raw": ""
                 },
                 "url": {
-                  "raw": "{{proxy_url}}drive-api/v1/campaigns/{{campaign_id}}/insights/performance/trends",
+                  "raw": "{{proxy_url}}drive-api/v1/campaigns/{{campaign_id}}/insights/performance/trends?metrics=campaign_audience&metrics=primary_button_unique_clicks",
                   "host": [
                     "{{proxy_url}}drive-api"
                   ],
@@ -10983,6 +10912,2247 @@
                   ]
                 },
                 "description": "Removes your organisation's own customisation of a campaign template."
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Financial Summary API",
+      "item": [
+        {
+          "name": "Income",
+          "item": [
+            {
+              "name": "Retrieve Income Summary",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/income",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "income"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include income of these kinds: `employment_income`, `benefits`, `retirement_income`, `investment_income`, `interest_income`, `rental_income`, `child_support_income` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sources_limit",
+                      "value": null,
+                      "description": "Return only the first this many entries of `sources`. Use the sources endpoint to list them all.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Retrieves a summary of a customer's income over a time window: totals, monthly figures, and breakdowns by category and by source, such as an employer."
+              },
+              "response": []
+            },
+            {
+              "name": "List Income Sources",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/income/sources",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "income",
+                    "sources"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include income of these kinds: `employment_income`, `benefits`, `retirement_income`, `investment_income`, `interest_income`, `rental_income`, `child_support_income` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the income sources behind __Retrieve Income Summary__, one page at a time. Each has the same fields as an entry in `sources` on the summary."
+              },
+              "response": []
+            },
+            {
+              "name": "List Income Summary Details",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/income/details",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "income",
+                    "details"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include income of these kinds: `employment_income`, `benefits`, `retirement_income`, `investment_income`, `interest_income`, `rental_income`, `child_support_income` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "source_id",
+                      "value": null,
+                      "description": "Only include these sources. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the Transactions behind __Retrieve Income Summary__, newest first. Each is a Transaction as returned by __Retrieve Transactions V2__, plus the `source_id` of its source, and `accounts` lists the accounts they are on."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Benefits",
+          "item": [
+            {
+              "name": "Retrieve Benefits Summary",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/benefits",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "benefits"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include sources of these benefits, such as `universal_credit`: a source's kind is the benefit of its latest payment. Multiple values are accepted. A benefit nobody was paid gives an empty result.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sources_limit",
+                      "value": null,
+                      "description": "Return only the first this many entries of `sources`. Use the sources endpoint to list them all.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Retrieves a summary of a customer's benefit payments over a time window, such as Universal Credit and Child Benefit: totals, monthly figures, and breakdowns by benefit (`kinds`) and by source, which is who pays it.\n\nOnly benefit payments received are counted, not repayments to the DWP."
+              },
+              "response": []
+            },
+            {
+              "name": "List Benefit Sources",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/benefits/sources",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "benefits",
+                    "sources"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include sources of these benefits, such as `universal_credit`: a source's kind is the benefit of its latest payment. Multiple values are accepted. A benefit nobody was paid gives an empty result.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the benefit sources behind __Retrieve Benefits Summary__, one page at a time. Each has the same fields as an entry in `sources` on the summary."
+              },
+              "response": []
+            },
+            {
+              "name": "List Benefits Summary Details",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/benefits/details",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "benefits",
+                    "details"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include sources of these benefits, such as `universal_credit`: a source's kind is the benefit of its latest payment. Multiple values are accepted. A benefit nobody was paid gives an empty result.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "source_id",
+                      "value": null,
+                      "description": "Only include these sources. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the Transactions behind __Retrieve Benefits Summary__, newest first. Each is a Transaction as returned by __Retrieve Transactions V2__, plus the `source_id` of its source, and `accounts` lists the accounts they are on."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Regulars",
+          "item": [
+            {
+              "name": "Retrieve Regulars Summary",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/regulars",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "regulars"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include regulars of these kinds: `income`, `subscriptions`, `bills` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sources_limit",
+                      "value": null,
+                      "description": "Return only the first this many entries of `sources`. Use the sources endpoint to list them all.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Retrieves a summary of a customer's regular payments over a time window, such as recurring income, subscriptions and bills: totals, monthly figures, and breakdowns by kind and by source."
+              },
+              "response": []
+            },
+            {
+              "name": "List Regular Sources",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/regulars/sources",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "regulars",
+                    "sources"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include regulars of these kinds: `income`, `subscriptions`, `bills` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the regular sources behind __Retrieve Regulars Summary__, one page at a time. Each has the same fields as an entry in `sources` on the summary."
+              },
+              "response": []
+            },
+            {
+              "name": "List Regulars Summary Details",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/regulars/details",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "regulars",
+                    "details"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include regulars of these kinds: `income`, `subscriptions`, `bills` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "source_id",
+                      "value": null,
+                      "description": "Only include these sources. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the Transactions behind __Retrieve Regulars Summary__, newest first. Each is a Transaction as returned by __Retrieve Transactions V2__, plus the `source_id` of its source, and `accounts` lists the accounts they are on."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Products",
+          "item": [
+            {
+              "name": "Retrieve Products Summary",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/products",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "products"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include products of these kinds: `credit_card`, `loan`, `bnpl`, `mortgage`, `insurance`, `retirement`, `savings`, `investments` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers between the customer's own connected accounts, other than payments to their own product accounts. Those payments, such as credit card repayments, are always included.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sources_limit",
+                      "value": null,
+                      "description": "Return only the first this many entries of `sources`. Use the sources endpoint to list them all.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Retrieves a summary of the financial products a customer pays for over a time window, such as loans, credit cards and insurance: totals, monthly figures, and breakdowns by kind and by product.\n\nProducts are identified from the customer's debit Transactions and from their connected accounts that are themselves products, such as a credit card account. Payments to the customer's own product accounts, such as credit card repayments, are included even when `include_internal_transfers` is not set."
+              },
+              "response": []
+            },
+            {
+              "name": "List Product Sources",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/products/sources",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "products",
+                    "sources"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include products of these kinds: `credit_card`, `loan`, `bnpl`, `mortgage`, `insurance`, `retirement`, `savings`, `investments` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers between the customer's own connected accounts, other than payments to their own product accounts. Those payments, such as credit card repayments, are always included.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the product sources behind __Retrieve Products Summary__, one page at a time. Each has the same fields as an entry in `sources` on the summary."
+              },
+              "response": []
+            },
+            {
+              "name": "List Products Summary Details",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/products/details",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "products",
+                    "details"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include products of these kinds: `credit_card`, `loan`, `bnpl`, `mortgage`, `insurance`, `retirement`, `savings`, `investments` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers between the customer's own connected accounts, other than payments to their own product accounts. Those payments, such as credit card repayments, are always included.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "source_id",
+                      "value": null,
+                      "description": "Only include these sources. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the Transactions behind __Retrieve Products Summary__, newest first. Each is a Transaction as returned by __Retrieve Transactions V2__, plus the `source_id` of its source, and `accounts` lists the accounts they are on. `causal_accounts` lists the customer's accounts that are themselves products, such as a mortgage or credit card account."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Debt",
+          "item": [
+            {
+              "name": "Retrieve Debt Summary",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/debt",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "debt"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sources_limit",
+                      "value": null,
+                      "description": "Return only the first this many entries of `sources`. Use the sources endpoint to list them all.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Retrieves a summary of a customer's payments to debt collection agencies and instalments towards debt management plans over a time window: totals, monthly figures, and a breakdown by debt collector."
+              },
+              "response": []
+            },
+            {
+              "name": "List Debt Sources",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/debt/sources",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "debt",
+                    "sources"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the debt sources behind __Retrieve Debt Summary__, one page at a time. Each has the same fields as an entry in `sources` on the summary."
+              },
+              "response": []
+            },
+            {
+              "name": "List Debt Summary Details",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/debt/details",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "debt",
+                    "details"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "source_id",
+                      "value": null,
+                      "description": "Only include these sources. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the Transactions behind __Retrieve Debt Summary__, newest first. Each is a Transaction as returned by __Retrieve Transactions V2__, plus the `source_id` of its source, and `accounts` lists the accounts they are on."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Subscriptions",
+          "item": [
+            {
+              "name": "Retrieve Subscriptions Summary",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/subscriptions",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "subscriptions"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include subscriptions of these kinds: `media_streaming`, `newspapers_and_magazines`, `technology`, `fitness_and_gym`, `charitable_donations`, `food_and_drink` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sources_limit",
+                      "value": null,
+                      "description": "Return only the first this many entries of `sources`. Use the sources endpoint to list them all.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Retrieves a summary of what a customer pays for subscriptions over a time window: totals, monthly figures, and a breakdown by subscription.\n\nUnlike the `subscriptions` kind on __Retrieve Regulars Summary__, this includes subscriptions that are not regular yet, such as a new subscription's first payment."
+              },
+              "response": []
+            },
+            {
+              "name": "List Subscription Sources",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/subscriptions/sources",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "subscriptions",
+                    "sources"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include subscriptions of these kinds: `media_streaming`, `newspapers_and_magazines`, `technology`, `fitness_and_gym`, `charitable_donations`, `food_and_drink` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the subscription sources behind __Retrieve Subscriptions Summary__, one page at a time. Each has the same fields as an entry in `sources` on the summary."
+              },
+              "response": []
+            },
+            {
+              "name": "List Subscriptions Summary Details",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/subscriptions/details",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "subscriptions",
+                    "details"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "payment_status",
+                      "value": null,
+                      "description": "Only include sources with these payment statuses. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "kind",
+                      "value": null,
+                      "description": "Only include subscriptions of these kinds: `media_streaming`, `newspapers_and_magazines`, `technology`, `fitness_and_gym`, `charitable_donations`, `food_and_drink` or `other`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "source_id",
+                      "value": null,
+                      "description": "Only include these sources. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_size",
+                      "value": null,
+                      "description": "Maximum number of results in a page. Defaults to 100. The maximum is 200.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page_token",
+                      "value": null,
+                      "description": "The token for a specific page of results, from `next_page_token` in the previous response.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Lists the Transactions behind __Retrieve Subscriptions Summary__, newest first. Each is a Transaction as returned by __Retrieve Transactions V2__, plus the `source_id` of its source, and `accounts` lists the accounts they are on."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Cashflow",
+          "item": [
+            {
+              "name": "Retrieve Cashflow Summary",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{auth_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "X-Client-Id",
+                    "value": "{{api_credentials_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Customer-Id",
+                    "value": "{{customer_id}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "X-Timezone",
+                    "value": "{{timezone}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{proxy_url}}financial-summary/beta/cashflow",
+                  "host": [
+                    "{{proxy_url}}financial-summary"
+                  ],
+                  "path": [
+                    "beta",
+                    "cashflow"
+                  ],
+                  "query": [
+                    {
+                      "key": "date_from",
+                      "value": null,
+                      "description": "First day of the window, inclusive, as a date (`YYYY-MM-DD`) or an RFC 3339 datetime. Defaults to 12 months before `date_to`.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "date_to",
+                      "value": null,
+                      "description": "Last day of the window, inclusive, in the same formats as `date_from`. Defaults to today.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "excluded_category_l2",
+                      "value": null,
+                      "description": "Excludes Transactions in these L2 categories from the response. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_l2",
+                      "value": null,
+                      "description": "Only include Transactions in these L2 categories. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "merchant_id",
+                      "value": null,
+                      "description": "Only include Transactions with these merchant ids, the `merchant.id` on a Transaction. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "account_id",
+                      "value": null,
+                      "description": "Only include Transactions on these accounts. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "currency",
+                      "value": null,
+                      "description": "Only include Transactions in these currencies, such as `GBP`. Multiple values are accepted.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "include_internal_transfers",
+                      "value": null,
+                      "description": "Set to `true` to include internal transfers, which are transfers between the customer's own connected accounts. They are left out by default.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category_breakdown",
+                      "value": null,
+                      "description": "Break each currency's totals down by category in `categories`: `l1` for L1 categories, `l2` to also add `categories_l2` to each.",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Retrieves a summary of a customer's cashflow over a time window: money in, money out and the difference, with monthly totals. Set `category_breakdown` to break the totals down by category.\n\nInternal transfers are left out by default. Set `include_internal_transfers` to include them.\n\nThere is no sources or details endpoint. To list the Transactions, use __Retrieve Transactions V2__."
               },
               "response": []
             }
